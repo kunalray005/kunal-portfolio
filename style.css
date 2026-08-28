@@ -1484,3 +1484,51 @@ img {
     font-size: 16px;
     font-weight: 600;
 }
+
+/* =========================
+   PORTFOLIO ANIMATIONS
+========================= */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Section reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Card hover */
+.project-card,
+.certificate-card,
+.skill-card,
+.about-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover,
+.certificate-card:hover,
+.skill-card:hover,
+.about-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Buttons */
+.cv-button,
+.contact-form button {
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.cv-button:hover,
+.contact-form button:hover {
+    transform: translateY(-2px);
+}

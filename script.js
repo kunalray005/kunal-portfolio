@@ -26,3 +26,33 @@ form.addEventListener("submit", async function (event) {
         status.textContent = "✗ Unable to send message. Please try again.";
     }
 });
+
+/* =========================
+   SCROLL REVEAL ANIMATION
+========================= */
+
+const revealElements = document.querySelectorAll(
+    "section, .project-card, .certificate-card, .skill-card"
+);
+
+revealElements.forEach((element) => {
+    element.classList.add("reveal");
+});
+
+const observer = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+revealElements.forEach((element) => {
+    observer.observe(element);
+});
